@@ -10,9 +10,9 @@ function updateCart() {
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "Your cart is empty.";
-        cartItems.appendChild(emptyMessage);
+        const message = document.createElement("p");
+        message.textContent = "Your cart is empty.";
+        cartItems.appendChild(message);
     }
 
     let total = 0;
@@ -52,7 +52,11 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         if (existingItem) {
             existingItem.quantity++;
         } else {
-            cart.push({ name, price, quantity: 1 });
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
         }
 
         updateCart();
